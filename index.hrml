@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A letter for Ysha ♡</title>
+<meta name="claude:search" content="A bridesmaid proposal invitation shown as a clickable envelope. Opening it reveals a funny, heartfelt Taglish letter, then the question asking Ysha to be a bridesmaid with Yes and No buttons, a playful bridesmaid contract to accept, and a congratulations message. Powder blue, silver gray and rust orange look.">
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#d6eaf4;--bg2:#e9edf0;--ink:#3b4650;--accent:#b7410e;--paper:#fbfcfd;--env:#b0d4e3;--env2:#c0c6cc;--shadow:rgba(70,90,110,.3);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1e2a33;--bg2:#161d23;--ink:#e4ebf0;--accent:#e07a3f;--paper:#2a3641;--env:#5f8aa0;--env2:#7d868e;--shadow:rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--bg1:#1e2a33;--bg2:#161d23;--ink:#e4ebf0;--accent:#e07a3f;--paper:#2a3641;--env:#5f8aa0;--env2:#7d868e;--shadow:rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);font-family:'Lora',Georgia,serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
+.petal{position:fixed;top:-30px;font-size:22px;opacity:.7;animation:fall linear infinite;pointer-events:none;z-index:0}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#stage{position:relative;z-index:1;text-align:center;width:100%;max-width:340px}
+.hint{font-family:'Parisienne',cursive;font-size:30px;margin-bottom:18px;color:var(--accent)}
+.envelope{position:relative;width:300px;max-width:100%;height:200px;margin:0 auto;cursor:pointer;background:var(--env);border-radius:6px;box-shadow:0 12px 28px var(--shadow);transition:transform .3s,opacity .6s;animation:bob 2.5s ease-in-out infinite}
+.envelope:hover{transform:scale(1.04)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.flap{position:absolute;top:0;left:0;width:100%;height:110px;background:var(--env2);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:3}
+.front{position:absolute;inset:0;background:var(--env);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2;border-radius:6px}
+.seal{position:absolute;top:84px;left:50%;transform:translateX(-50%);font-size:34px;z-index:4;transition:opacity .3s}
+.envelope.open{animation:none;opacity:0;transform:scale(.9) translateY(30px)}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .seal{opacity:0}
+#letter{display:none;position:relative;z-index:1;width:100%;max-width:560px;background:var(--paper);border-radius:14px;padding:30px 24px;box-shadow:0 14px 34px var(--shadow);text-align:left;line-height:1.7;font-size:16px;border-top:6px solid var(--accent);animation:rise .9s ease}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.95)}}
+#letter p{margin:0 0 14px}
+.to,.from{font-family:'Parisienne',cursive;font-size:32px;color:var(--accent)}
+.q{text-align:center;font-family:'Parisienne',cursive;font-weight:400;font-size:34px;line-height:1;color:var(--accent);margin:22px 0 10px}
+.btns{display:flex;justify-content:center;align-items:center;gap:16px;min-height:120px;flex-wrap:wrap;margin:8px 0 16px}
+button{font-family:inherit;font-weight:600;border:0;border-radius:999px;cursor:pointer;transition:transform .25s,font-size .25s,padding .25s}
+#yes{background:var(--accent);color:#fff;padding:12px 30px;font-size:18px;box-shadow:0 6px 16px var(--shadow)}
+#no{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:10px 24px;font-size:16px}
+.photo{margin:20px auto 22px;background:#fff;padding:10px;border-radius:6px;box-shadow:0 8px 20px var(--shadow);transform:rotate(-1.5deg);max-width:440px}.photo img{display:block;width:100%;height:auto;border-radius:3px}.photo img{cursor:zoom-in}.lb{position:fixed;inset:0;background:rgba(15,22,28,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}.lb.show{display:flex}.lb img{max-width:100%;max-height:88vh;border-radius:8px;background:#fff;padding:8px}#lbx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;font-size:20px;padding:0}.photo:not(.b){width:72%;margin:20px auto 0 0;transform:rotate(-3deg);position:relative;z-index:1}.photo.b{width:50%;max-width:none;margin:-12% 0 24px auto;transform:rotate(3deg);position:relative;z-index:2}.sig{text-align:right;line-height:1.1}
+.overlay{position:fixed;inset:0;background:rgba(25,35,45,.65);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.overlay.show{display:flex}
+.card{background:var(--paper);color:var(--ink);max-width:460px;width:100%;max-height:85vh;overflow:auto;border-radius:16px;padding:26px 22px;text-align:left;animation:rise .6s}
+.card h2{font-family:'Parisienne',cursive;color:var(--accent);font-size:36px;margin:0 0 4px;text-align:center}
+.card .sub{text-align:center;margin:0 0 14px;font-family:'Parisienne',cursive;font-size:22px;opacity:.9}
+.card ol{padding-left:20px;margin:0 0 14px;line-height:1.6;font-size:15px}
+.card li{margin-bottom:8px}
+.card p{font-size:15px;line-height:1.6;margin:0 0 8px}.card .t{font-family:'Parisienne',cursive;font-weight:400;font-size:25px;margin-top:14px;color:var(--accent)}.card hr{border:0;border-top:1px dashed var(--accent);margin:16px 0}.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border-radius:12px;border:2px solid var(--accent);background:transparent;color:var(--ink);padding:12px 14px;font-size:15px;margin-bottom:10px}.opt:hover{background:var(--accent);color:#fff}.box{font-size:20px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="hint">You’ve got a letter 💌</div>
+  <div class="envelope" id="env" role="button" tabindex="0" aria-label="Open the envelope">
+    <div class="flap"></div><div class="front"></div><div class="seal">🌸</div>
+  </div>
+  <p style="margin-top:22px;font-size:14px;opacity:.75">Tap the envelope to open</p>
+</div>
+
+<div id="letter">
+  <p class="to">To my Ysha girl! ♡</p>
+  <p>First of all, habang binabasa mo ’to, I’m pretty sure na vinivideohan ka ng mommy mo. Well, hindi ako sure. HAHAHA! 😂 Pero I’m going to ask her to record you while reading this. And if ever hindi niya magawa, please video yourself kasi I’m going to need a compilation. Why? Secret muna. Charot!</p>
+  <p>Anyway, baka nagtataka ka kung bakit hindi ako nandiyan personally para ibigay sa’yo ’to.</p>
+  <p>Girl, awkward tayo! HAHAHA! Let’s be honest, hindi naman talaga tayo sweet sa personal. Kahit sa chat, hindi rin tayo gano’n ka-sweet sa isa’t isa. And kung nandiyan ako habang binabasa mo ’to, malamang magtatarayan lang tayo. Kaya huwag na lang ako diyan para at least ma-feel mo naman ’yung moment. CHAR! 😂</p>
+  <p>But seriously, I wanted to do this because I want you to feel how special you are. Not just to me, but to Kuya Venz, too.</p>
+  <p>Sa ibang bridesmaids ko, I gave them the link to their letters. Pero alam ko naman na you love handwritten letters. Kaya I made this one especially for you. Gusto ko may something ka na puwede mong hawakan, basahin, at itago. Kasi kahit hindi tayo sweet sa isa’t isa, that doesn’t mean wala akong gustong sabihin sa’yo. ♡</p>
+  <p>Okay, alam ko naman na alam mo nang ikakasal ako. Wow, congratulations to him! HAHAHA! 😂 Pero feeling ko mas maiisip mo pa na “Good luck to him!” kaysa “Congratulations to him!” Am I right? Charot!</p>
+  <p>Anyway, story time!</p>
+  <p>Even before pa kami engaged ni Kuya Venz, may listahan na ako sa isip ko kung sino ang gusto kong maging bridesmaids. And guess what? Kasama ka na agad doon.</p>
+  <p>Why? How?</p>
+  <p>Girl, alam mo ba na ang position mo sa listahan ko ay katabi mismo ng sister ko at best friend ko? Of course, my best friend is my maid of honor, followed by my Ate Ella, and then ikaw agad! YES, IKAW! HAHAHA!</p>
+  <p>I hope you know how special that position is. I hope you know kung saan ka nakapuwesto sa buhay ko and how important you are to me. Hindi lang basta dahil family tayo, but because you’ve become someone I genuinely consider as my little sister.</p>
+  <p>I also heard na curious ka kung kukunin ba talaga kitang bridesmaid. Parang iniisip mo kung isasama ba kita or hindi. And honestly, sinadya kong hindi agad sabihin sa’yo kasi gusto ko munang patagalin. HAHAHA! Gusto ko lang malaman kung ano ang maiisip mo. Trip ko lang! 😂</p>
+  <p>Pero alam ko rin na may nakapagbigay na sa’yo ng idea na kasama ka. Do you know who? It’s Ate Hazel! HAHAHA! So much for keeping it a secret!</p>
+  <p>Anyway, gusto kong malaman mo kung bakit ikaw ang pinili ko.</p>
+  <p>You are genuinely a little sister to me. And when I say that, hindi lang dahil magkamag-anak tayo. I’ve seen you grow up, and ang dami na rin nating little memories together. Remember nung binibisita kita para lang makapag-chapel tayo? HAHAHA!</p>
+  <p>I’m not bringing that up para isipin mong tino-tolerate ko lahat ng ginagawa mo noon. That’s not what I mean. Ang point ko lang is, even those little things were my own way of showing you how much you meant to me. Willing akong gumawa ng little things for you, gumugol ng oras with you, and be there whenever you need me. And those little moments are part of why our relationship is special to me.</p>
+  <p>I also know how it feels to be chosen as someone’s bridesmaid. Alam ko kung gaano kasaya at ka-special sa feeling na may taong gustong-gusto kang maging part ng special day niya. And I want you to experience that feeling, too.</p>
+  <p>I see how you treat other people. Nakikita ko kung paano ka mag-effort for them in your own little ways. And I also notice the little things you do for me, even those things na probably hindi mo iniisip na important or worth mentioning. But trust me, I appreciate them more than you know.</p>
+  <p>You’re someone who loves giving kindness and making an effort for other people. Kaya this time, gusto ko naman ikaw ang makatanggap ng gano’ng effort and thoughtfulness.</p>
+  <p>I’m not choosing you just to return a favor or because I feel like I owe you something. I’m choosing you because I genuinely want you there. Gusto kong maranasan mo rin kung gaano kasaya maging someone na naalala, isinama, at pinili. You deserve to experience that happiness, too.</p>
+  <p>And there’s one more thing I want you to know.</p>
+  <p>Hindi lang ako ang nag-decide na isama ka. When I talked to Kuya Venz about the people I wanted to include in my entourage, I also asked him kung sino sa tingin niya ang dapat maging bridesmaids ko. And guess what? YOU were already on his list, too!</p>
+  <p>So hindi lang ako ang nakakakita kung gaano ka ka-close sa akin. He sees it, too. Alam niya kung gaano ka kahalaga sa buhay ko, and he also wants you to be part of our special day.</p>
+  <p>And for that, we both want to say thank you. Thank you for being someone who has become such a special part of our family and our lives.</p>
+  <p>I hope you never doubt how much you mean to both of us. ♡</p>
+  <div class="q">Ysha girl, will you be my bridesmaid?</div>
+  <div class="btns">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No</button>
+  </div>
+  <p>Love you, kahit hindi tayo sweet sa personal! HAHAHA! 😂</p>
+  <p class="sig from">Your Ate Pau ♡</p>
+</div>
+
+<div class="overlay" id="terms">
+  <div class="card">
+    <div id="contract">
+    <h2>♡ The official bridesmaid contract ♡</h2>
+    <p class="sub">Special edition: Ysha ♡</p>
+    <p>Before you officially agree to become my bridesmaid, please take a moment to read the following terms &amp; conditions carefully. Make sure you understand everything before signing your life away. HAHAHA! 🤣 No backing out once you agree. Char! ♡</p>
+    <p class="t">1. Favorite ate privilege 👑</p>
+    <p>For the next four months (until April), I must remain your favorite ate. The ranking shall be strictly observed:</p>
+    <ol><li>Ate Pau (obviously, no explanations needed)</li><li>All other ates</li><li>Other ates</li></ol>
+    <p>Please remember that this arrangement is only for FOUR MONTHS. HAHAHA! My position is non-transferable, non-negotiable, and cannot be challenged during this period. Thank you! ♡</p>
+    <p class="t">2. Personal bridesmaid expenses 💸</p>
+    <p>You will be responsible for your own makeup and gown. Unfortunately, being my favorite bridesmaid does not come with a sponsored glam team. Char! Please prepare accordingly. 😂</p>
+    <p class="t">3. Full support is required 🫶</p>
+    <p>Full support is highly appreciated, especially when it comes to wedding preparations, DIY projects, brainstorming, and other little tasks. Your ideas, creativity, and helping hands are always welcome!</p>
+    <p class="t">4. Availability is a must 📅</p>
+    <p>Please be available for important wedding preparations and activities. Of course, reasonable adjustments are understandable. We know life happens!</p>
+    <p class="t">5. Group chat responsibilities 💬</p>
+    <p>If there’s a bridesmaids’ GC, please DO NOT MUTE IT. Updates, questions, reminders, and occasional chikas may appear anytime. HAHAHA!</p>
+    <p class="t">6. Opinion privilege (and responsibility) 🎀</p>
+    <p>From now until April 6, I expect your honest opinions whenever I ask about decorations, colors, dresses, flowers, and other wedding details. Please don’t always answer with “kahit ano.” I need actual opinions! 😂</p>
+    <p class="t">7. Lifetime love and friendship agreement ❤️</p>
+    <p>You are required to love your ate forever. No expiration date, no cancellation, and no changing your mind! Even after Me and Venz get married, you’re still welcome to join the chikas, random gala, bonding moments, and spontaneous plans.</p>
+    <p>Marriage may change my civil status, but it doesn’t mean you lose your ate. Deal? ♡</p>
+    <p class="t">8. Bride’s spotlight policy 👰🏻‍♀️😂</p>
+    <p>Please don’t be too gorgeous on my wedding day, okay? Remember, I’M THE BRIDE! Kapag mas maganda ka pa sa akin, girl, susugatan kita sa mukha, charot! 😂 HAHAHAHHA</p>
+    <p>Please leave some spotlight for me. Please, please, please! This is MY day! ❤️</p>
+    <hr>
+    <p class="t">Agreement &amp; acceptance</p>
+    <p>By clicking YES, you confirm that you have read, understood, and accepted all the terms and conditions stated above.</p>
+    <p>Failure to comply may result in more chikas, reminders, and the occasional “Ayesha may gagawin ka!” HAHAHA! 🤣</p>
+    <p>Signed with love,<br><em>Your future Mrs. Venz,<br>Ate Pau ♡</em></p>
+    <div id="opts"><button class="opt"><span class="box">☐</span> YES, I ACCEPT! ♡</button></div>
+    </div>
+    <div id="done" style="display:none;text-align:center">
+      <h2>Congratulations! ♡</h2>
+      <p class="t">You’re officially my bridesmaid!</p>
+      <p>No backing out, Ysha! HAHAHA. I love you! Thank you for being part of this special chapter of our lives. ♡</p>
+      <button class="opt" id="close" style="justify-content:center">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="lb" id="lb"><button id="lbx" aria-label="Close photo">✕</button><img id="lbimg" alt=""></div>
+<script>
+(function(){
+  var env=document.getElementById('env'),stage=document.getElementById('stage'),letter=document.getElementById('letter');
+  var yes=document.getElementById('yes'),no=document.getElementById('no'),terms=document.getElementById('terms');
+  for(var i=0;i<14;i++){var p=document.createElement('div');p.className='petal';p.textContent=i%2?'🌼':'🍂';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(8+Math.random()*8)+'s';p.style.animationDelay=(-Math.random()*10)+'s';document.body.appendChild(p);}
+  function openEnv(){
+    env.classList.add('open');
+    setTimeout(function(){stage.style.display='none';letter.style.display='block';window.scrollTo(0,0);},800);
+  }
+  env.addEventListener('click',openEnv);
+  env.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv();}});
+  var swapped=false;
+  no.addEventListener('click',function(){
+    if(!swapped){swapped=true;no.textContent='Yes 💖';no.style.background='var(--accent)';no.style.color='#fff';no.style.border='0';no.style.padding='12px 30px';no.style.fontSize='18px';no.style.boxShadow='0 6px 16px var(--shadow)';}
+    else{terms.classList.add('show');}
+  });
+  yes.addEventListener('click',function(){terms.classList.add('show');});
+  document.getElementById('opts').addEventListener('click',function(e){
+    if(!e.target.closest('.opt'))return;
+    document.getElementById('contract').style.display='none';
+    document.getElementById('done').style.display='block';
+    terms.querySelector('.card').scrollTop=0;
+    yes.textContent='Yes! ♡';no.style.display='none';
+  });
+  document.getElementById('close').addEventListener('click',function(){terms.classList.remove('show');});
+var lb=document.getElementById('lb'),lbi=document.getElementById('lbimg');
+  Array.prototype.forEach.call(document.querySelectorAll('.photo img'),function(im){im.addEventListener('click',function(){lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('show');});});
+  function closeLb(){lb.classList.remove('show');}
+  document.getElementById('lbx').addEventListener('click',closeLb);
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+})();
+</script>
+</body>
+</html>
