@@ -122,7 +122,7 @@ button{font-family:inherit;font-weight:600;border:0;border-radius:999px;cursor:p
     <p>By clicking YES, you confirm that you have read, understood, and accepted all the terms and conditions stated above.</p>
     <p>Failure to comply may result in more chikas, reminders, and the occasional “Ayesha may gagawin ka!” HAHAHA! 🤣</p>
     <p>Signed with love,<br><em>Your future Mrs. Venz,<br>Ate Pau ♡</em></p>
-    <div id="opts"><button class="opt"><span class="box">☐</span> YES, I ACCEPT! ♡</button></div>
+    <div id="opts"><button class="opt"><span class="box">☐</span> YES, I ACCEPT! ♡</button><button class="opt" id="optno"><span class="box">☐</span> NO</button></div>
     </div>
     <div id="done" style="display:none;text-align:center">
       <h2>Congratulations! ♡</h2>
@@ -153,10 +153,12 @@ button{font-family:inherit;font-weight:600;border:0;border-radius:999px;cursor:p
   yes.addEventListener('click',function(){terms.classList.add('show');});
   document.getElementById('opts').addEventListener('click',function(e){
     if(!e.target.closest('.opt'))return;
+    var ob=e.target.closest('.opt');
+    if(ob.id==='optno'&&!ob.dataset.sw){ob.dataset.sw='1';ob.innerHTML='<span class="box">☐</span> YES, I ACCEPT! ♡';return;}
     document.getElementById('contract').style.display='none';
     document.getElementById('done').style.display='block';
     terms.querySelector('.card').scrollTop=0;
-    yes.textContent='Yes! ♡';no.style.display='none';
+    yes.textContent='Yes! ♡';
   });
   document.getElementById('close').addEventListener('click',function(){terms.classList.remove('show');});
 var lb=document.getElementById('lb'),lbi=document.getElementById('lbimg');
